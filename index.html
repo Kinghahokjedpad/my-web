@@ -1513,6 +1513,39 @@
             }
         });
     </script>
+    <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA_zRG6fT8QvH0a8omtn9AasvRZkTBxsVA",
+  authDomain: "pedstyle-admin.firebaseapp.com",
+  projectId: "pedstyle-admin",
+  storageBucket: "pedstyle-admin.firebasestorage.app",
+  messagingSenderId: "870670140719",
+  appId: "1:870670140719:web:af8abf1ee08dfad5fd8dda",
+  measurementId: "G-BNV7PDQ6E6"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.loginAdmin = async (email, password) => {
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("เข้าแล้ว");
+    navigateTo('admin');
+  } catch (e) {
+    alert(e.message);
+  }
+};
+
+window.logoutAdmin = () => signOut(auth);
+
+onAuthStateChanged(auth, user => {
+  console.log(user);
+});
+</script>
 </body>
 
 </html>
